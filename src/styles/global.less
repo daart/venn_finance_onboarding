@@ -1,0 +1,18 @@
+@import (reference) "./variables.less";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: @text-color;
+  font-family: @font-sans;
+}
+
+:focus-visible {
+  outline: 2px solid @focus-color;
+  outline-offset: 3px;
+}

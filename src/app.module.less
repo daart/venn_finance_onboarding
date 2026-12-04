@@ -1,0 +1,17 @@
+@import (reference) "./styles/variables.less";
+
+.pageShell {
+  display: grid;
+  min-height: 100vh;
+  align-content: start;
+  justify-items: center;
+  row-gap: clamp(3rem, 9vw, 7rem);
+  padding: clamp(2rem, 4vw, 3rem) @page-padding;
+  background-color: @page-background;
+}
+
+.step {
+  margin: 0;
+  font-size: 1.125rem;
+  text-align: center;
+}
