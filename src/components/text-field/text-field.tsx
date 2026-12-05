@@ -16,6 +16,7 @@ export const TextField = ({
   error,
   status,
   announceFeedback,
+  className,
   ...inputProps
 }: TextFieldProps) => {
   const generatedId = useId();
@@ -34,7 +35,7 @@ export const TextField = ({
       <input
         {...inputProps}
         id={inputId}
-        className={styles.input}
+        className={[styles.input, className].filter(Boolean).join(' ')}
         aria-invalid={error ? true : inputProps['aria-invalid']}
         aria-describedby={describedBy}
       />
