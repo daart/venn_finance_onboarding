@@ -3,7 +3,8 @@
 import { AxiosError, AxiosHeaders } from 'axios';
 import { describe, expect, it } from 'vitest';
 
-import { MALFORMED_ERROR_BODIES } from '../test/fixtures/profile-details';
+import { MALFORMED_ERROR_BODIES } from '@/test/fixtures/profile-details';
+
 import { getApiErrorMessage } from './error-handler';
 
 const fallback = 'Please try again.';

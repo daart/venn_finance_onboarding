@@ -5,8 +5,9 @@ import {
   PROFILE_DETAILS_SUBMISSION_ROUTE,
   SUCCESSFUL_POST_BODIES,
   VALID_PROFILE_DETAILS,
-} from '../../test/fixtures/profile-details';
-import { server } from '../../test/mocks/server';
+} from '@/test/fixtures/profile-details';
+import { server } from '@/test/mocks/server';
+
 import { submitProfileDetails } from './requests';
 
 describe('submitProfileDetails', () => {

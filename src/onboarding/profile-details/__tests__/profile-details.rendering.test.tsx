@@ -1,8 +1,9 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { PROFILE_FIELDS } from '../../../test/fixtures/profile-details';
-import { renderWithProviders } from '../../../test/renderer';
+import { PROFILE_FIELDS } from '@/test/fixtures/profile-details';
+import { renderWithProviders } from '@/test/renderer';
+
 import { ProfileDetails } from '../profile-details';
 
 describe('Profile details rendering', () => {

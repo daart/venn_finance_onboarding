@@ -8,7 +8,8 @@ import {
   NAME_FIELD_KEYS,
   PROFILE_FIELDS,
   VALID_PROFILE_DETAILS,
-} from '../../test/fixtures/profile-details';
+} from '@/test/fixtures/profile-details';
+
 import { profileDetailsSchema } from './schema';
 
 describe('profileDetailsSchema', () => {

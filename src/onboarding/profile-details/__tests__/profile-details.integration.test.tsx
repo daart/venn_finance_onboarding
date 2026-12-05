@@ -12,9 +12,10 @@ import {
   SUBMISSION_FAILURE_CASES,
   VALID_CORPORATION_RESPONSE,
   VALID_PROFILE_DETAILS,
-} from '../../../test/fixtures/profile-details';
-import { server } from '../../../test/mocks/server';
-import { renderWithProviders } from '../../../test/renderer';
+} from '@/test/fixtures/profile-details';
+import { server } from '@/test/mocks/server';
+import { renderWithProviders } from '@/test/renderer';
+
 import { ProfileDetails } from '../profile-details';
 import { fillProfileDetails, holdResponse } from './helpers';
 

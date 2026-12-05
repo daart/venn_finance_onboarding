@@ -1,5 +1,5 @@
-import { API_BASE_URL } from '../../api/constants';
-import type { ProfileDetailsData } from '../../onboarding/profile-details/schema';
+import { API_BASE_URL } from '@/api/constants';
+import type { ProfileDetailsData } from '@/onboarding/profile-details/schema';
 
 export const CORPORATION_NUMBER_VALIDATION_ROUTE = `${API_BASE_URL}/corporation-number/:number`;
 export const PROFILE_DETAILS_SUBMISSION_ROUTE = `${API_BASE_URL}/profile-details`;

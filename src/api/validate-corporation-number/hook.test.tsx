@@ -7,9 +7,10 @@ import {
   CORPORATION_NUMBER_VALIDATION_ROUTE,
   VALID_CORPORATION_RESPONSE,
   VALID_PROFILE_DETAILS,
-} from '../../test/fixtures/profile-details';
-import { server } from '../../test/mocks/server';
-import { createQueryWrapper } from '../../test/renderer';
+} from '@/test/fixtures/profile-details';
+import { server } from '@/test/mocks/server';
+import { createQueryWrapper } from '@/test/renderer';
+
 import { useValidateCorporationNumber } from './hook';
 
 const number = VALID_PROFILE_DETAILS.corporationNumber;

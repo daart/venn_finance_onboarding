@@ -7,8 +7,9 @@ import {
   INVALID_CORPORATION_REPLIES,
   INVALID_CORPORATION_RESPONSE,
   VALID_PROFILE_DETAILS,
-} from '../../test/fixtures/profile-details';
-import { server } from '../../test/mocks/server';
+} from '@/test/fixtures/profile-details';
+import { server } from '@/test/mocks/server';
+
 import { validateCorporationNumber } from './requests';
 
 describe('validateCorporationNumber', () => {

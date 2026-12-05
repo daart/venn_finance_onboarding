@@ -1,4 +1,4 @@
-import { Onboarding } from './onboarding';
+import { Onboarding } from '@/onboarding';
 
 function App() {
   return (

@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import type { UserEvent } from '@testing-library/user-event';
 import { onTestFinished } from 'vitest';
 
-import { PROFILE_FIELDS, VALID_PROFILE_DETAILS } from '../../../test/fixtures/profile-details';
+import { PROFILE_FIELDS, VALID_PROFILE_DETAILS } from '@/test/fixtures/profile-details';
 
 export const fillProfileDetails = async (user: UserEvent) => {
   for (const { name, label } of PROFILE_FIELDS) {

@@ -1,4 +1,5 @@
-import { apiClient } from '../client';
+import { apiClient } from '@/api/client';
+
 import { corporationNumberResponseSchema } from './schema';
 
 const STATUS_OK = 200;
