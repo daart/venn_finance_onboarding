@@ -1,0 +1,1 @@
+export { useSubmitProfileDetails } from './hook';
