@@ -5,7 +5,6 @@ import { defineConfig } from 'vitest/config';
 
 import { API_BASE_URL } from './src/api/constants.ts';
 
-// https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
   devtools: mode === 'test' ? false : { apply: 'serve' },
   plugins: [react()],
