@@ -12,6 +12,15 @@ import tseslint from 'typescript-eslint';
 export default defineConfig([
   globalIgnores(['dist']),
   {
+    rules: {
+      'no-debugger': 'error',
+      'no-restricted-properties': [
+        'error',
+        { object: 'console', property: 'log', message: 'Remove temporary debug logging.' },
+      ],
+    },
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,

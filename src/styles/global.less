@@ -1,5 +1,13 @@
 @import './variables.less';
 
+@font-face {
+  font-family: @font-inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+
 *,
 *::before,
 *::after {
@@ -7,12 +15,10 @@
 }
 
 body {
+  @text-primary();
   margin: 0;
   font-family: @font-sans;
-  font-size: 1rem;
-  font-weight: 400;
   line-height: 1.5;
-  color: @color-text;
   background-color: @color-background;
 }
 

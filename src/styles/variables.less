@@ -1,9 +1,49 @@
-// Typography
-@font-sans: 'Inter Variable', system-ui, sans-serif;
-
 // Text
 @color-text: #080808;
 @color-text-secondary: #575757;
+
+// Typography
+@font-inter: 'Inter Variable';
+@font-sans: @font-inter, system-ui, sans-serif;
+@font-size-sm: 0.875rem;
+@font-weight-normal: 400;
+@font-weight-medium: 500;
+
+@text-primary: {
+  color: @color-text;
+  font-size: 1rem;
+  font-weight: @font-weight-normal;
+};
+
+@text-secondary: {
+  color: @color-text-secondary;
+  font-size: @font-size-sm;
+  font-weight: @font-weight-normal;
+};
+
+@text-control: {
+  color: @color-text;
+  font-size: @font-size-sm;
+  font-weight: @font-weight-normal;
+};
+
+@heading-01: {
+  color: @color-text;
+  font-size: 1.875rem;
+  font-weight: 600;
+};
+
+@heading-02: {
+  color: @color-text;
+  font-size: 1.5rem;
+  font-weight: @font-weight-medium;
+};
+
+@heading-03: {
+  color: @color-text;
+  font-size: 1.25rem;
+  font-weight: @font-weight-medium;
+};
 
 // Backgrounds
 @color-background: #f6f6f6;
