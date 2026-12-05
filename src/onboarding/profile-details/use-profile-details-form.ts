@@ -16,8 +16,11 @@ const CORPORATION_FIELD = FIELDS.CORPORATION_NUMBER.name;
 export const useProfileDetailsForm = () => {
   const [validationTarget, setValidationTarget] = useState<string | null>(null);
   const submissionLock = useRef<'idle' | 'pending' | 'completed'>('idle');
-  const { mutateAsync: submitProfileDetails, isSuccess: isSubmittedSuccessfully } =
-    useSubmitProfileDetails();
+  const {
+    mutateAsync: submitProfileDetails,
+    isSuccess: isSubmittedSuccessfully,
+    reset: resetSubmission,
+  } = useSubmitProfileDetails();
 
   const { validate, data, isFetching, isError } = useValidateCorporationNumber(validationTarget);
 
@@ -95,6 +98,13 @@ export const useProfileDetailsForm = () => {
     }
   };
 
+  const onFormChange = () => {
+    if (submissionLock.current !== 'completed') return;
+
+    submissionLock.current = 'idle';
+    resetSubmission();
+  };
+
   const onSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     if (submissionLock.current !== 'idle') {
       event.preventDefault();
@@ -116,6 +126,7 @@ export const useProfileDetailsForm = () => {
     register,
     corporationField,
     corporationError,
+    onFormChange,
     onSubmit,
     errors,
     isSubmitting,

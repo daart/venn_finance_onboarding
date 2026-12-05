@@ -30,17 +30,50 @@
 }
 
 .submissionStatus,
+.submissionSuccess,
 .submissionError {
   @text-secondary();
   margin: 0;
+  text-align: center;
 
   &:not(:empty) {
     margin-top: @space-03;
   }
 }
 
+.submissionStatus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: @space-02;
+}
+
+.submissionSuccess {
+  color: @color-success;
+}
+
 .submissionError {
   color: @color-error;
+}
+
+.submissionSpinner {
+  flex: none;
+  width: @space-03;
+  height: @space-03;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: spin 750ms linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
 }
 
 @media (max-width: 576px) {

@@ -19,6 +19,7 @@ export const ProfileDetails = () => {
     register,
     corporationField,
     corporationError,
+    onFormChange,
     onSubmit,
     errors,
     isSubmitting,
@@ -29,7 +30,7 @@ export const ProfileDetails = () => {
 
   const corporationStatus =
     isValidatingCorporation && !isSubmitting ? CORPORATION_VALIDATION_PENDING_TEXT : undefined;
-  const isFormLocked = isSubmitting || isSubmittedSuccessfully;
+  const isSubmitDisabled = isSubmitting || isSubmittedSuccessfully;
   const submissionStatus = isSubmittedSuccessfully
     ? SUBMISSION_SUCCESS_TEXT
     : isSubmitting
@@ -37,7 +38,7 @@ export const ProfileDetails = () => {
       : null;
 
   return (
-    <form className={styles.form} onSubmit={onSubmit} noValidate>
+    <form className={styles.form} onChange={onFormChange} onSubmit={onSubmit} noValidate>
       <h1 className={styles.title}>{FORM_HEADING}</h1>
 
       <div className={styles.nameRow}>
@@ -47,7 +48,7 @@ export const ProfileDetails = () => {
           error={errors.firstName?.message}
           autoComplete="given-name"
           required
-          readOnly={isFormLocked}
+          readOnly={isSubmitting}
         />
 
         <TextField
@@ -56,7 +57,7 @@ export const ProfileDetails = () => {
           error={errors.lastName?.message}
           autoComplete="family-name"
           required
-          readOnly={isFormLocked}
+          readOnly={isSubmitting}
         />
       </div>
 
@@ -67,7 +68,7 @@ export const ProfileDetails = () => {
         type="tel"
         autoComplete="tel"
         required
-        readOnly={isFormLocked}
+        readOnly={isSubmitting}
       />
 
       <TextField
@@ -78,15 +79,21 @@ export const ProfileDetails = () => {
         announceFeedback
         aria-busy={isValidatingCorporation}
         required
-        readOnly={isFormLocked}
+        readOnly={isSubmitting}
       />
 
       <div className={styles.actions}>
-        <Button type="submit" disabled={isFormLocked}>
+        <Button type="submit" disabled={isSubmitDisabled}>
           {SUBMIT_BTN_TEXT}
           <ArrowRightIcon />
         </Button>
-        <p className={styles.submissionStatus} role="status">
+        <p
+          className={isSubmittedSuccessfully ? styles.submissionSuccess : styles.submissionStatus}
+          role="status"
+        >
+          {isSubmitting && !isSubmittedSuccessfully && (
+            <span className={styles.submissionSpinner} aria-hidden="true" />
+          )}
           {submissionStatus}
         </p>
         <p className={styles.submissionError} role="alert">

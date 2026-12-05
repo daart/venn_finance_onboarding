@@ -106,10 +106,12 @@ This separation provides a natural extension point for additional onboarding ste
 
 Application state is separated according to its ownership and responsibility.
 
-| State                                        | Owner             |
-| -------------------------------------------- | ----------------- |
-| Field values and local validation errors     | React Hook Form   |
-| Remote validation results and request status | TanStack Query    |
-| Submission mutation state                    | TanStack Query    |
-| Active corporation validation target         | React local state |
-| Submission concurrency guard                 |
+| State                                        | Owner                          |
+| -------------------------------------------- | ------------------------------ |
+| Field values and local validation errors     | React Hook Form                |
+| Remote validation results and request status | TanStack Query                 |
+| Submission mutation state                    | TanStack Query                 |
+| Active corporation validation target         | React local state              |
+| Submission concurrency guard                 | Ref in `useProfileDetailsForm` |
+
+During submission, the fields are read-only and Submit is disabled through validation and the POST request. After success, the fields are editable and Submit stays disabled until the first edit. That edit clears the success message and enables another submission.

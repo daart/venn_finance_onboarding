@@ -35,6 +35,13 @@ describe('Profile details rendering', () => {
     }
   });
 
+  it('does not display submission feedback initially', () => {
+    renderWithProviders(<ProfileDetails />);
+
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    expect(screen.getByRole('alert')).toBeEmptyDOMElement();
+  });
+
   it('shows validation errors when empty fields lose focus', async () => {
     const { user } = renderWithProviders(<ProfileDetails />);
 

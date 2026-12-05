@@ -19,6 +19,7 @@ import { renderWithProviders } from '@/test/renderer';
 import { ProfileDetails } from '../profile-details';
 import { fillProfileDetails, holdResponse } from './helpers';
 
+const pendingMessage = 'Submitting profile details…';
 const successMessage = 'Profile details submitted successfully.';
 const validNumber = VALID_PROFILE_DETAILS.corporationNumber;
 
@@ -163,6 +164,8 @@ describe('Profile details integration', () => {
       }
 
       expect(await screen.findByText(message)).toHaveAttribute('role', 'alert');
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
+      expect(screen.getByRole('alert')).toHaveTextContent(message);
       expect(submit).toBeEnabled();
       for (const { name, label } of PROFILE_FIELDS) {
         expect(screen.getByRole('textbox', { name: label })).toHaveValue(
@@ -176,6 +179,7 @@ describe('Profile details integration', () => {
       await user.click(submit);
 
       expect(await screen.findByText(successMessage)).toBeVisible();
+      expect(screen.getByRole('status')).toHaveTextContent(successMessage);
       expect(screen.getByRole('alert')).toBeEmptyDOMElement();
       expect(checks).toEqual([validNumber]);
       expect(submissions).toEqual([VALID_PROFILE_DETAILS, VALID_PROFILE_DETAILS]);
@@ -211,12 +215,13 @@ describe('Profile details integration', () => {
     });
 
     expect(submit).toBeDisabled();
-    expect(screen.getByRole('status')).toHaveTextContent(/submitting/i);
+    expect(screen.getByRole('status')).toHaveTextContent(pendingMessage);
     expect(submissions).toEqual([]);
     validation.release();
 
     await waitFor(() => expect(submissions).toEqual([VALID_PROFILE_DETAILS]));
     expect(submit).toBeDisabled();
+    expect(screen.getByRole('status')).toHaveTextContent(pendingMessage);
     for (const { label } of PROFILE_FIELDS) {
       expect(screen.getByRole('textbox', { name: label })).toHaveAttribute('readonly');
     }
@@ -224,9 +229,58 @@ describe('Profile details integration', () => {
     submission.release();
 
     expect(await screen.findByText(successMessage)).toBeVisible();
+    expect(screen.getByRole('status')).toHaveTextContent(successMessage);
+    expect(screen.getByRole('status')).not.toHaveTextContent(pendingMessage);
+    expect(screen.getByRole('alert')).toBeEmptyDOMElement();
     expect(submit).toBeDisabled();
     expect(checks).toEqual([validNumber]);
     expect(submissions).toEqual([VALID_PROFILE_DETAILS]);
+  });
+
+  it('allows editing and resubmitting after a successful submission', async () => {
+    const submissions: unknown[] = [];
+    server.use(
+      http.get(CORPORATION_NUMBER_VALIDATION_ROUTE, () =>
+        HttpResponse.json(VALID_CORPORATION_RESPONSE),
+      ),
+      http.post(PROFILE_DETAILS_SUBMISSION_ROUTE, async ({ request }) => {
+        submissions.push(await request.json());
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    const { user } = renderWithProviders(<ProfileDetails />);
+    const submit = screen.getByRole('button', { name: 'Submit' });
+    const form = submit.closest('form');
+    if (!form) throw new Error('Expected the submit button to belong to a form');
+
+    await fillProfileDetails(user);
+    await user.keyboard('{Enter}');
+
+    expect(await screen.findByText(successMessage)).toBeVisible();
+    expect(submit).toBeDisabled();
+    for (const { label } of PROFILE_FIELDS) {
+      expect(screen.getByRole('textbox', { name: label })).not.toHaveAttribute('readonly');
+    }
+
+    await act(async () => {
+      form.requestSubmit();
+    });
+    expect(submissions).toEqual([VALID_PROFILE_DETAILS]);
+
+    const updatedProfile = { ...VALID_PROFILE_DETAILS, firstName: 'Grace' };
+    const firstName = screen.getByRole('textbox', { name: 'First Name' });
+    await user.clear(firstName);
+    await user.type(firstName, updatedProfile.firstName);
+    await waitFor(() => {
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
+      expect(submit).toBeEnabled();
+    });
+
+    await user.click(submit);
+
+    expect(await screen.findByText(successMessage)).toBeVisible();
+    expect(submit).toBeDisabled();
+    expect(submissions).toEqual([VALID_PROFILE_DETAILS, updatedProfile]);
   });
 
   it('keeps the latest result when a number changes from A to B and back to A', async () => {
