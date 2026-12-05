@@ -1,0 +1,61 @@
+@import '../../styles/variables.less';
+
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.label {
+  @text-control();
+  margin-bottom: @space-01;
+  font-weight: @font-weight-medium;
+}
+
+.input {
+  @text-control();
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: @space-04;
+  border: 1px solid @color-control-border;
+  border-radius: 0.75rem;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  appearance: none;
+  background-color: @color-surface;
+  cursor: pointer;
+  transition: border-color 200ms ease;
+
+  &:hover,
+  &:focus {
+    border-color: @color-text;
+  }
+
+  &:focus-visible {
+    outline: 1px solid @color-text;
+    outline-offset: -2px;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: @color-error-border;
+
+    &:focus-visible {
+      outline-color: @color-error-border;
+    }
+  }
+}
+
+.error,
+.status {
+  @text-secondary();
+
+  &:not(:empty) {
+    margin-top: @space-01;
+  }
+}
+
+.error {
+  color: @color-error;
+}

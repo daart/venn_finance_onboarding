@@ -1,13 +1,20 @@
-import '@testing-library/jest-dom/vitest'
-import { cleanup } from '@testing-library/react'
-import { afterAll, afterEach, beforeAll } from 'vitest'
-import { server } from './server'
+import '@testing-library/jest-dom/vitest';
+import { cleanup } from '@testing-library/react';
+import { afterAll, afterEach, beforeAll } from 'vitest';
 
-beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
+import { server } from './mocks/server';
+
+beforeAll(() => {
+  server.listen({
+    onUnhandledFrame: 'error',
+  });
+});
 
 afterEach(() => {
-  cleanup()
-  server.resetHandlers()
-})
+  cleanup();
+  server.resetHandlers();
+});
 
-afterAll(() => server.close())
+afterAll(() => {
+  server.close();
+});

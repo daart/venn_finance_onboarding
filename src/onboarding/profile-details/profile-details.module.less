@@ -1,0 +1,50 @@
+@import '../../styles/variables.less';
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: @space-05;
+  width: 100%;
+  max-width: 32rem;
+  padding: @space-06;
+  background-color: @color-surface;
+  border: 1px solid @color-border;
+  border-radius: 1.125rem;
+}
+
+.title {
+  @heading-02();
+  margin: 0;
+  text-align: center;
+}
+
+.nameRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: @space-05;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.submissionStatus,
+.submissionError {
+  @text-secondary();
+  margin: 0;
+
+  &:not(:empty) {
+    margin-top: @space-03;
+  }
+}
+
+.submissionError {
+  color: @color-error;
+}
+
+@media (max-width: 576px) {
+  .nameRow {
+    grid-template-columns: 1fr;
+  }
+}

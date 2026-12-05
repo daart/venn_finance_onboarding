@@ -1,4 +1,12 @@
-@import (reference) "./variables.less";
+@import './variables.less';
+
+@font-face {
+  font-family: @font-inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
 
 *,
 *::before,
@@ -7,12 +15,25 @@
 }
 
 body {
+  @text-primary();
   margin: 0;
-  color: @text-color;
   font-family: @font-sans;
+  line-height: 1.5;
+  background-color: @color-background;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid @focus-color;
-  outline-offset: 3px;
+  outline: 2px solid @color-focus;
+  outline-offset: 2px;
 }

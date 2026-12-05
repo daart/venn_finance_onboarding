@@ -1,0 +1,25 @@
+@import '../../styles/variables.less';
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: @space-02;
+  min-height: 3rem;
+  padding: @space-03 @space-05;
+  border: none;
+  border-radius: 0.75rem;
+  background-color: @color-primary;
+  color: @color-on-primary;
+  font-weight: @font-weight-medium;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: @color-primary-hover;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
