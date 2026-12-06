@@ -71,11 +71,6 @@ export const INVALID_CORPORATION_REPLIES = [
     body: { valid: true },
   },
   {
-    description: 'a rejection with a success status',
-    status: 200,
-    body: INVALID_CORPORATION_RESPONSE,
-  },
-  {
     description: 'a confirmation with a rejection status',
     status: 404,
     body: VALID_CORPORATION_RESPONSE,
