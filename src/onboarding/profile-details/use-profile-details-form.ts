@@ -1,13 +1,17 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import type { SubmitEvent } from 'react';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 import { getApiErrorMessage } from '@/api/error-handler';
 import { useSubmitProfileDetails } from '@/api/profile-details';
 import { useValidateCorporationNumber } from '@/api/validate-corporation-number';
 
-import { FIELDS } from './constants';
+import {
+  CORPORATION_VALIDATION_PENDING_TEXT,
+  FIELDS,
+  SUBMISSION_PENDING_TEXT,
+  SUBMISSION_SUCCESS_TEXT,
+} from './constants';
 import type { ProfileDetailsData } from './schema';
 import { profileDetailsSchema } from './schema';
 
@@ -15,14 +19,19 @@ const CORPORATION_FIELD = FIELDS.CORPORATION_NUMBER.name;
 
 export const useProfileDetailsForm = () => {
   const [validationTarget, setValidationTarget] = useState<string | null>(null);
-  const submissionLock = useRef<'idle' | 'pending' | 'completed'>('idle');
+
   const {
     mutateAsync: submitProfileDetails,
     isSuccess: isSubmittedSuccessfully,
     reset: resetSubmission,
   } = useSubmitProfileDetails();
 
-  const { validate, data, isFetching, isError } = useValidateCorporationNumber(validationTarget);
+  const {
+    validate,
+    data,
+    isFetching: isValidatingCorporation,
+    isError,
+  } = useValidateCorporationNumber(validationTarget);
 
   const {
     register,
@@ -51,7 +60,6 @@ export const useProfileDetailsForm = () => {
       if (isSubmittedSuccessfully) return;
 
       const value = getValues(CORPORATION_FIELD);
-
       const result = profileDetailsSchema.shape.corporationNumber.safeParse(value);
 
       if (result.success) {
@@ -65,7 +73,7 @@ export const useProfileDetailsForm = () => {
 
   let corporationError = errors.corporationNumber?.message;
 
-  if (!corporationError && !isFetching) {
+  if (!corporationError && !isValidatingCorporation) {
     if (isError) {
       corporationError = 'Unable to validate corporation number';
     } else if (data?.valid === false) {
@@ -89,7 +97,6 @@ export const useProfileDetailsForm = () => {
 
     try {
       await submitProfileDetails(formData);
-      submissionLock.current = 'completed';
     } catch (error) {
       setError('root.server', {
         type: 'server',
@@ -99,39 +106,37 @@ export const useProfileDetailsForm = () => {
   };
 
   const onFormChange = () => {
-    if (submissionLock.current !== 'completed') return;
-
-    submissionLock.current = 'idle';
-    resetSubmission();
-  };
-
-  const onSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
-    if (submissionLock.current !== 'idle') {
-      event.preventDefault();
-      return;
-    }
-
-    // Another submit event can arrive before React renders the disabled button.
-    submissionLock.current = 'pending';
-    try {
-      await handleSubmit(submit)(event);
-    } finally {
-      if (submissionLock.current === 'pending') {
-        submissionLock.current = 'idle';
-      }
+    if (isSubmittedSuccessfully) {
+      resetSubmission();
     }
   };
+
+  const corporationStatus =
+    isValidatingCorporation && !isSubmitting ? CORPORATION_VALIDATION_PENDING_TEXT : undefined;
+
+  const isSubmitDisabled = isSubmitting || isSubmittedSuccessfully;
+
+  let submissionStatus: string | null = null;
+
+  if (isSubmittedSuccessfully) {
+    submissionStatus = SUBMISSION_SUCCESS_TEXT;
+  } else if (isSubmitting) {
+    submissionStatus = SUBMISSION_PENDING_TEXT;
+  }
 
   return {
     register,
     corporationField,
     corporationError,
+    corporationStatus,
     onFormChange,
-    onSubmit,
+    onSubmit: handleSubmit(submit),
     errors,
     isSubmitting,
-    isValidatingCorporation: isFetching,
+    isSubmitDisabled,
+    isValidatingCorporation,
     isSubmittedSuccessfully,
-    submissionError: errors.root?.server?.message,
+    submissionStatus,
+    submissionError: isSubmitting ? undefined : errors.root?.server?.message,
   };
 };

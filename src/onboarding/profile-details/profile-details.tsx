@@ -2,14 +2,7 @@ import { Button } from '@/components/button';
 import { ArrowRightIcon } from '@/components/icons/arrow-right-icon';
 import { TextField } from '@/components/text-field';
 
-import {
-  CORPORATION_VALIDATION_PENDING_TEXT,
-  FIELDS,
-  FORM_HEADING,
-  SUBMISSION_PENDING_TEXT,
-  SUBMISSION_SUCCESS_TEXT,
-  SUBMIT_BTN_TEXT,
-} from './constants';
+import { FIELDS, FORM_HEADING, SUBMIT_BTN_TEXT } from './constants';
 import { useProfileDetailsForm } from './use-profile-details-form';
 
 import styles from './profile-details.module.less';
@@ -19,23 +12,17 @@ export const ProfileDetails = () => {
     register,
     corporationField,
     corporationError,
+    corporationStatus,
     onFormChange,
     onSubmit,
     errors,
     isSubmitting,
+    isSubmitDisabled,
     isValidatingCorporation,
     isSubmittedSuccessfully,
+    submissionStatus,
     submissionError,
   } = useProfileDetailsForm();
-
-  const corporationStatus =
-    isValidatingCorporation && !isSubmitting ? CORPORATION_VALIDATION_PENDING_TEXT : undefined;
-  const isSubmitDisabled = isSubmitting || isSubmittedSuccessfully;
-  const submissionStatus = isSubmittedSuccessfully
-    ? SUBMISSION_SUCCESS_TEXT
-    : isSubmitting
-      ? SUBMISSION_PENDING_TEXT
-      : null;
 
   return (
     <form className={styles.form} onChange={onFormChange} onSubmit={onSubmit} noValidate>
@@ -87,6 +74,7 @@ export const ProfileDetails = () => {
           {SUBMIT_BTN_TEXT}
           <ArrowRightIcon />
         </Button>
+
         <p
           className={isSubmittedSuccessfully ? styles.submissionSuccess : styles.submissionStatus}
           role="status"
@@ -96,8 +84,9 @@ export const ProfileDetails = () => {
           )}
           {submissionStatus}
         </p>
+
         <p className={styles.submissionError} role="alert">
-          {!isSubmitting && submissionError}
+          {submissionError}
         </p>
       </div>
     </form>

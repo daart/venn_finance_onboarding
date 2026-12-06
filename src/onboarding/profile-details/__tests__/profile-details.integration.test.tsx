@@ -203,16 +203,11 @@ describe('Profile details integration', () => {
     );
     const { user } = renderWithProviders(<ProfileDetails />);
     const submit = screen.getByRole('button', { name: 'Submit' });
-    const form = submit.closest('form');
-    if (!form) throw new Error('Expected the submit button to belong to a form');
 
     await fillProfileDetails(user);
     await user.tab();
     await waitFor(() => expect(checks).toEqual([validNumber]));
-    act(() => {
-      form.requestSubmit();
-      form.requestSubmit();
-    });
+    await user.dblClick(submit);
 
     expect(submit).toBeDisabled();
     expect(screen.getByRole('status')).toHaveTextContent(pendingMessage);
@@ -225,7 +220,7 @@ describe('Profile details integration', () => {
     for (const { label } of PROFILE_FIELDS) {
       expect(screen.getByRole('textbox', { name: label })).toHaveAttribute('readonly');
     }
-    act(() => form.requestSubmit());
+    await user.click(submit);
     submission.release();
 
     expect(await screen.findByText(successMessage)).toBeVisible();
@@ -250,8 +245,6 @@ describe('Profile details integration', () => {
     );
     const { user } = renderWithProviders(<ProfileDetails />);
     const submit = screen.getByRole('button', { name: 'Submit' });
-    const form = submit.closest('form');
-    if (!form) throw new Error('Expected the submit button to belong to a form');
 
     await fillProfileDetails(user);
     await user.keyboard('{Enter}');
@@ -262,9 +255,7 @@ describe('Profile details integration', () => {
       expect(screen.getByRole('textbox', { name: label })).not.toHaveAttribute('readonly');
     }
 
-    await act(async () => {
-      form.requestSubmit();
-    });
+    await user.click(submit);
     expect(submissions).toEqual([VALID_PROFILE_DETAILS]);
 
     const updatedProfile = { ...VALID_PROFILE_DETAILS, firstName: 'Grace' };
